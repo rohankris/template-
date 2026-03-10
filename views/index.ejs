@@ -1,26 +1,110 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <title>Haikus for Mona</title>
-    <link href="/css/main.css" rel="stylesheet" type="text/css">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta property="og:title" content="Haikus for Mona">
-    <meta property="og:description" content="Some of the best haikus you'll ever read about our rescue dog June">
-    <meta property="og:image" content="/images/sunlight.jpg">
-  </head>
-  <body>
-    <h1>Haikus for Mona</h1>
-    <div>
-      <% for(var i=0; i < haikus.length; i++) { %>
-        <img
-          class="mona-images"
-          src="images/<%= haikus[i].image %>" />
-        <div 
-          class="haiku-containers">
-          <p 
-            class="haikus"
-          ><%- haikus[i].text %></p>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Voice Call Sheet Generator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="/css/callsheet.css" rel="stylesheet">
+</head>
+<body>
+  <div class="app-wrapper">
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-content">
+        <div class="header-left">
+          <span class="header-icon">🎬</span>
+          <div>
+            <h1>Voice Call Sheet Generator</h1>
+            <p>Speak your production details — AI builds the call sheet</p>
+          </div>
         </div>
-      <% } %>
-    </div>
+        <div class="header-badge">Film Production</div>
+      </div>
+    </header>
+
+    <main class="main-content">
+
+      <!-- Input Panel -->
+      <section class="input-panel" id="inputPanel">
+
+        <!-- Voice Recorder -->
+        <div class="voice-card">
+          <div class="voice-title">
+            <span>🎙️</span> Voice Input
+          </div>
+
+          <div class="mic-area" id="micArea">
+            <button class="mic-btn" id="micBtn" title="Click to start recording">
+              <span class="mic-icon" id="micIcon">🎤</span>
+              <div class="mic-rings" id="micRings"></div>
+            </button>
+            <div class="mic-status" id="micStatus">Click the microphone to start</div>
+            <div class="mic-hint" id="micHint">Chrome / Edge recommended for voice input</div>
+          </div>
+
+          <!-- Transcript -->
+          <div class="transcript-section">
+            <div class="transcript-label">
+              <span>Transcript</span>
+              <button class="btn-clear" id="btnClear" onclick="clearTranscript()">Clear</button>
+            </div>
+            <textarea
+              id="transcriptBox"
+              class="transcript-box"
+              placeholder="Your speech will appear here automatically. You can also type or paste production details directly.
+
+Example:
+'We are shooting Downtown Chase Scene for Project Nightfall on March 15th. General call time is 7am, wrap by 7pm. Director is Sarah Chen, producer is Mike Torres. We are at 123 Main Street, Los Angeles. John Davis plays Detective Reynolds, call time 8am, makeup 7am. Camera department: Lisa Park as DP call 7am, Tom Webb camera op call 7am. We need 2 RED cameras, crane, and 3 HMI lights. Lunch at 1pm from craft services.'"
+            ></textarea>
+          </div>
+
+          <button class="btn-generate" id="btnGenerate" onclick="generateCallSheet()">
+            <span id="generateIcon">⚡</span>
+            <span id="generateText">Generate Call Sheet</span>
+          </button>
+        </div>
+
+        <!-- Tips -->
+        <div class="tips-card">
+          <div class="tips-title">💡 What to include</div>
+          <ul class="tips-list">
+            <li><strong>Production</strong> — Title, director, producer, date</li>
+            <li><strong>Locations</strong> — Address, parking, hospital nearby</li>
+            <li><strong>Call times</strong> — General call, wrap, per-person</li>
+            <li><strong>Cast</strong> — Names, roles, makeup times, on-set times</li>
+            <li><strong>Crew</strong> — Departments and key members</li>
+            <li><strong>Scenes</strong> — Scene numbers and descriptions</li>
+            <li><strong>Equipment</strong> — Cameras, lights, grip gear</li>
+            <li><strong>Catering</strong> — Meal times and notes</li>
+          </ul>
+        </div>
+
+      </section>
+
+      <!-- Output Panel -->
+      <section class="output-panel" id="outputPanel" style="display:none">
+
+        <!-- Processing Indicator -->
+        <div class="processing-card" id="processingCard" style="display:none">
+          <div class="spinner"></div>
+          <div class="processing-text">Claude is building your call sheet…</div>
+          <div class="processing-sub" id="processingTokens"></div>
+        </div>
+
+        <!-- Call Sheet -->
+        <div id="callSheetContainer" style="display:none"></div>
+
+        <div class="output-actions" id="outputActions" style="display:none">
+          <button class="btn-print" onclick="window.print()">🖨️ Print / Save PDF</button>
+          <button class="btn-new" onclick="resetApp()">🎙️ New Call Sheet</button>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <script src="/js/callsheet.js"></script>
+</body>
 </html>
